@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ooja7v1grlth"]
+
+[ext_resource type="Script" uid="uid://0i1wb78q55ed" path="res://Scripts/dialogue/choice_button.gd" id="1_b0fyw"]
+[ext_resource type="FontFile" uid="uid://b22nehatm3xfn" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="1_c1h75"]
+
+[node name="Choice_button" type="TextureButton" unique_id=400380745]
+custom_minimum_size = Vector2(711, 75)
+custom_maximum_size = Vector2(1920, 131)
+anchors_preset = -1
+anchor_top = 0.43500003
+anchor_right = 1.0
+anchor_bottom = 0.505
+offset_top = 0.19995117
+offset_bottom = -0.4000244
+script = ExtResource("1_b0fyw")
+
+[node name="Label" type="Label" parent="." unique_id=1096726766]
+custom_minimum_size = Vector2(700, 74)
+custom_maximum_size = Vector2(1884, 130)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.054
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.6800003
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_c1h75")
+theme_override_font_sizes/font_size = 24
+text = "Keep fighting arasaka to the top floor"
+autowrap_mode = 3

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bjjjwonapm3kr" path="res://Scenes/PNJ/fixed/pnj_fixed.gd" id="1_1mx5x"]
 [ext_resource type="Texture2D" uid="uid://d2k2e8wlm78mh" path="res://Assets/Player/basic_anim/player_.weapon.png" id="1_ttye5"]
 [ext_resource type="Texture2D" uid="uid://pr0l65f7466" path="res://Assets/dialogue_buble/dialogue_buble_righ.png" id="2_o8iqy"]
-[ext_resource type="FontFile" uid="uid://b22nehatm3xfn" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="4_w4gqq"]
+[ext_resource type="Resource" uid="uid://cc22dmve0800u" path="res://dialogue/hellow_world.dialogue" id="2_w4gqq"]
+[ext_resource type="FontFile" uid="uid://b22nehatm3xfn" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="4_1mx5x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1mx5x"]
 atlas = ExtResource("1_ttye5")
@@ -20,59 +21,51 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kvhnc"]
-size = Vector2(34, 27)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kq6tp"]
-size = Vector2(18, 25)
+size = Vector2(23, 32)
 
 [node name="Pnj_fixed" type="StaticBody2D" unique_id=1806501109]
 script = ExtResource("1_1mx5x")
+dialogue_resource = ExtResource("2_w4gqq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1970597209]
-position = Vector2(0, 3)
+position = Vector2(8.34465e-07, -8.34465e-07)
+scale = Vector2(1.1875, 1.1875)
 sprite_frames = SubResource("SpriteFrames_hnoby")
 
 [node name="Dialogue_Bubble" type="Control" parent="." unique_id=1771596030]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 30.0
+offset_bottom = 18.0
 
 [node name="TextureRect" type="TextureRect" parent="Dialogue_Bubble" unique_id=1416755748]
 layout_mode = 0
-offset_left = -32.0
-offset_top = -31.0
+offset_left = -69.0
+offset_top = -54.0
 offset_right = 6.0
-offset_bottom = -5.0
+offset_bottom = -8.0
 texture = ExtResource("2_o8iqy")
 expand_mode = 1
 
-[node name="Label" type="Label" parent="Dialogue_Bubble" unique_id=1833687362]
-custom_maximum_size = Vector2(32, 12)
-layout_mode = 0
-offset_left = -29.0
-offset_top = -28.0
-offset_right = 3.0
-offset_bottom = -16.0
-theme_override_colors/font_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
-theme_override_constants/line_spacing = 1
-theme_override_constants/paragraph_spacing = 2
-theme_override_constants/shadow_offset_x = 0
-theme_override_fonts/font = ExtResource("4_w4gqq")
-theme_override_font_sizes/font_size = 2
-text = "abonne twa!"
-autowrap_mode = 3
-
-[node name="interact_area" type="Area2D" parent="." unique_id=1029262916]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interact_area" unique_id=913571150]
-position = Vector2(0, 17.5)
-shape = SubResource("RectangleShape2D_kvhnc")
+[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue_Bubble/TextureRect" unique_id=533271021]
+custom_minimum_size = Vector2(66.531, 23)
+custom_maximum_size = Vector2(66.531, 23)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.065000005
+anchor_top = 0.105000004
+anchor_right = 0.952
+anchor_bottom = 0.605
+offset_left = 0.12499857
+offset_top = -0.8300004
+offset_right = 0.1309967
+offset_bottom = -0.83000183
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_1mx5x")
+theme_override_font_sizes/normal_font_size = 7
+scroll_active = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1323631755]
-position = Vector2(0, 5.5)
+position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_kq6tp")
-
-[connection signal="body_entered" from="interact_area" to="." method="_on_interact_area_body_entered"]
-[connection signal="body_exited" from="interact_area" to="." method="_on_interact_area_body_exited"]

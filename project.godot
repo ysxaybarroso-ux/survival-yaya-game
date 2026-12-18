@@ -20,18 +20,23 @@ config/icon="uid://lbbka4gm5gie"
 InventoryManager="*res://Inventory/inventory.tscn"
 ItemDB="*uid://c1s62smqj5raf"
 SaveManager="*uid://dv1l8m7hwo376"
+DialogueManager="*uid://c3rodes2l3gxb"
+GameState="*uid://b2dh7lsjxr1dl"
+Reward="*uid://dcpro26d0rr1c"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/window_width_override=1720
+window/size/window_height_override=980
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://cpduj5rsexjvc"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [global_group]
 
@@ -42,6 +47,7 @@ aggresive_animals=""
 human=""
 player=" for player"
 saveable="to be save as a node in save manager"
+smoke="all the node that work as a smoke to make the player invisible"
 
 [input]
 
@@ -124,6 +130,10 @@ Attack={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://dialogue/hellow_world.dialogue")
 
 [physics]
 

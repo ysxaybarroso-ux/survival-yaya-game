@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bqjmwiglwt4fy" path="res://Scenes/Player/player_stave_bar.tscn" id="4_vgqql"]
 [ext_resource type="PackedScene" uid="uid://bprc3s1fepa2s" path="res://Scenes/Player/hunger_bar.tscn" id="5_fkybt"]
 [ext_resource type="PackedScene" uid="uid://cwjc4jqeam2jp" path="res://Scenes/Player/endurance_bar.tscn" id="6_x3wgy"]
+[ext_resource type="PackedScene" uid="uid://c5yp5irrwa6um" path="res://Scenes/Player/dialogue_scene/dialogue_choix_bar.tscn" id="7_0u5uq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
 atlas = ExtResource("3_fkybt")
@@ -131,10 +132,6 @@ region = Rect2(384, 0, 32, 32)
 atlas = ExtResource("3_fkybt")
 region = Rect2(416, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0liok"]
-atlas = ExtResource("3_fkybt")
-region = Rect2(448, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_gyc8k"]
 atlas = ExtResource("3_fkybt")
 region = Rect2(480, 0, 32, 32)
@@ -158,10 +155,6 @@ region = Rect2(320, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ythyg"]
 atlas = ExtResource("3_fkybt")
 region = Rect2(352, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bmb2s"]
-atlas = ExtResource("3_fkybt")
-region = Rect2(384, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur3l4"]
 atlas = ExtResource("3_fkybt")
@@ -194,10 +187,6 @@ region = Rect2(320, 32, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_enij7"]
 atlas = ExtResource("3_fkybt")
 region = Rect2(352, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mwii3"]
-atlas = ExtResource("3_fkybt")
-region = Rect2(384, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2aanf"]
 atlas = ExtResource("3_fkybt")
@@ -238,10 +227,6 @@ region = Rect2(384, 96, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ejxfg"]
 atlas = ExtResource("3_fkybt")
 region = Rect2(416, 96, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_huyyu"]
-atlas = ExtResource("3_fkybt")
-region = Rect2(448, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m5eiq"]
 atlas = ExtResource("3_fkybt")
@@ -536,15 +521,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_8d028")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0liok")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_gyc8k")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qflxp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Draw_down_katana",
 "speed": 10.0
 }, {
@@ -562,9 +544,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_ythyg")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bmb2s")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_ur3l4")
 }, {
 "duration": 1.0,
@@ -576,7 +555,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4no11")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Draw_left_katana",
 "speed": 10.0
 }, {
@@ -594,9 +573,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_enij7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mwii3")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_2aanf")
 }, {
 "duration": 1.0,
@@ -608,7 +584,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ixrbb")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Draw_right_katana",
 "speed": 10.0
 }, {
@@ -632,15 +608,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_ejxfg")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_huyyu")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_m5eiq")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8g0gh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Draw_up_katana",
 "speed": 10.0
 }, {
@@ -815,7 +788,7 @@ animations = [{
 radius = 18.027756
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
-size = Vector2(21, 32)
+size = Vector2(17, 31)
 
 [sub_resource type="Animation" id="Animation_ukyrk"]
 resource_name = "Dash_down"
@@ -2583,7 +2556,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir14n"]
-size = Vector2(32, 28)
+size = Vector2(38, 33)
 
 [node name="Player" type="CharacterBody2D" unique_id=225977500 groups=["player"]]
 z_index = 100
@@ -2605,6 +2578,7 @@ frame_progress = 0.8848825
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_fkybt")
 animation = &"Draw_right_katana"
+frame = 5
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2003964950]
 
@@ -2614,6 +2588,8 @@ shape = SubResource("CircleShape2D_ir14n")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1356112148]
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
 
 [node name="lives_bars" type="CanvasLayer" parent="." unique_id=484393479]
 
@@ -2629,7 +2605,7 @@ offset_right = 512.0
 offset_bottom = 1114.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827225513]
-position = Vector2(0.5, -3)
+position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Endurance_bar" parent="." unique_id=140632303 instance=ExtResource("6_x3wgy")]
@@ -2660,12 +2636,16 @@ collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="equipement_area/short_distance" unique_id=398389253]
-position = Vector2(0, 1)
+position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_ir14n")
+
+[node name="Dialogue_choice_bar" parent="." unique_id=1163297177 instance=ExtResource("7_0u5uq")]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="equipement_area/short_distance" to="." method="_on_short_distance_body_entered"]
 [connection signal="body_exited" from="equipement_area/short_distance" to="." method="_on_short_distance_body_exited"]
 

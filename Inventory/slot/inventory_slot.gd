@@ -5,7 +5,6 @@ class_name InventorySlot
 
 @export var item : InventoryItem
 @export var hint_item : InventoryItem = null 
-var stack: ItemStack = null
 
 enum InventorySlotAction{
 	SPLIT, SELECT, 
@@ -14,7 +13,7 @@ enum InventorySlotAction{
 signal slot_input(which: InventorySlot ,action: InventorySlotAction)
 signal slot_hovered(which: InventorySlot , is_hovering: bool)
 
-
+#TODO the un fade when the item is repare or any way else it found back use left > 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("inventory_slots")
@@ -25,12 +24,11 @@ func is_respecting_hint(new_item: InventoryItem, in_amount_as_well: bool = true)
 		return true
 	if in_amount_as_well:
 		return (
-			new_item.item_name == self.hint_item.item_name
-			and new_item.amount >= self.hint_item.amount
+			new_item.stack.data.display_name == self.hint_item.stack.data.display_name
+			and new_item.stack.amount >= self.hint_item.stack.amount
 		)
 	else:
-		return new_item.item_name == self.hint_item.item_name
-
+		return new_item.stack.data.display_name == self.hint_item.stack.data.display_name
 
 
 # Sets hint item
@@ -98,9 +96,7 @@ func deselect_item(new_item: InventoryItem) -> InventoryItem:
 		return null
 	else : 
 		if has_same_item(new_item):
-			self.item.amount += new_item.amount
-			if self.item.stack != null:
-				self.item.stack.amount = self.item.amount
+			self.item.stack.amount += new_item.stack.amount
 			new_item.free()
 			InventoryManager.equipped_changed.emit(InventoryManager.equipped_slot)
 			return null
@@ -118,49 +114,40 @@ func split_item() -> InventoryItem:
 	if self.is_empty():
 		return null
 	var inventory = self.get_parent().get_parent() 
-	if self.item.amount > 1:
+	if self.item.stack.amount > 1:
+		@warning_ignore("integer_division")
+		var half = self.item.stack.amount / 2
+		self.item.stack.amount -= half
+		var new_stack_data = self.item.stack.data
 		var new_item :InventoryItem = inventory_item_scene.instantiate()
-		new_item.set_data(
-			self.item.item_name, self.item.icon,
-			self.item.is_stackable, self.item.amount, 
-			self.item.effect , self.item.effect_amount, self.item.type,
-			self.item.hand_icon , self.item.weapon_type,
-			self.item.max_use
-		)
-		new_item.amount = self.item.amount / 2
-		self.item.amount -= new_item.amount
-		if self.item.stack != null:
-			new_item.stack = ItemStack.new(self.item.stack.data, new_item.amount)
-			self.item.stack.amount = self.item.amount
+		var new_stack = ItemStack.new(new_stack_data, half)
+		new_item.setup(new_stack)
+		self.item.refresh()
 		inventory.add_child(new_item)
 		new_item.z_index = 128
 		return new_item 
-	elif self.item.amount:
+	elif self.item.stack.amount:
 		return self.select_item()
-	else:
-		return null
-		
+	return null
+
 func use_item() -> void:
 	if is_empty():
 		return
-	if item.type == "Consumable":
-		InventoryManager.item_used.emit(item.effect, item.effect_amount)
-		item.amount -= 1
-		if item.stack != null:
-			item.stack.amount = item.amount
-		if item.amount <= 0:
+	if item.stack.data.type == "Consumable":
+		InventoryManager.item_used.emit(item.stack.data.effect, item.stack.data.effect_amount)
+		item.stack.amount -= 1
+		if item.stack.amount <= 0:
 			remove_item()
-	elif item.type == "Equipment":
-		var useable = item.amount > 0#to be sure the usability the object is not broken
-		if item.stack != null:
-			useable = item.stack.uses_left > 0
+	elif item.stack.data.type == "Equipment":
+		var useable = item.stack.uses_left >  0#to be sure the usability the object is not broken
 		if useable:
-			InventoryManager.equipment_used.emit(item.item_name,item.effect, item.effect_amount, item.stack.data.punch_force if item.stack != null else 0)
-			item.amount -=1
-			if item.stack != null :
-				item.stack.uses_left -= 1
-				if item.stack.uses_left <= 0:
-					item.fade()
+			InventoryManager.equipment_used.emit(item.stack.data.display_name ,item.stack.data.effect, item.stack.data.effect_amount, item.stack.data.punch_force )
+			item.stack.uses_left -=1
+			item.refresh()
+			if item.stack.uses_left <= 0:
+				item.fade()
+		elif item.stack.data.max_use ==0:
+			InventoryManager.equipment_used.emit(item.stack.data.display_name ,item.stack.data.effect, item.stack.data.effect_amount, item.stack.data.punch_force )
 				
 
 # Is slot empty (has no item)
@@ -172,7 +159,7 @@ func is_empty():
 
 # Has same kind of item? (same name)
 func has_same_item(_item: InventoryItem):
-	return _item.item_name == self.item.item_name
+	return _item.stack.data.id == self.item.stack.data.id
 
 
 
@@ -180,10 +167,10 @@ func update_slot():
 	if item:
 		if not self.get_children().has(item):
 			add_child(item)
-			item.sprite.texture = item.icon
+		item.refresh()
 			#item.label.text = str(item.amount) + " - " + str(item.name)
-			#If amount ios 0, make iot semi-transparent
-		if item.amount < 1:
+			#If amount is 0, make it semi-transparent
+		if item.stack.amount < 1:
 			item.fade()
 	if hint_item:
 		if not self.get_children().has(hint_item):

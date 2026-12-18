@@ -10,6 +10,7 @@ var knockback = Vector2.ZERO
 const KNOCKBACK_DECAY := 600.0
 const COLLISION_DECAY := 600.0
 const DIST_ARRIVE = 6
+@export var save_id: String = ""
 @export var weight : float = 1.0
 @onready var agent: NavigationAgent2D = get_node_or_null("NavigationAgent2D")
 # Called when the node enters the scene tree for the first time.
@@ -73,9 +74,9 @@ func take_dammage(amount: float , punch_effect : int,dir: Vector2, dammager = nu
 	if self.state not in ["Dammage"]:
 		self.health -=amount
 		#calculate the effect of the knokback
-		knockback = dir * punch_effect * 100 
+		knockback = dir * punch_effect * 100
 		if self.health <= 0:
-			SaveManager.dead_nodes.append(str(get_path()))
+			SaveManager.dead_nodes.append(SaveManager.id_of(self))
 			self.queue_free()
 			return
 		_on_dammaged(dammager)
@@ -84,8 +85,7 @@ func take_dammage(amount: float , punch_effect : int,dir: Vector2, dammager = nu
 
 func move_with_knockback(delta) ->void:
 	var walk = velocity 
-	knockback = knockback.limit_length(120.0)
-	var control =  clampf( 1 - self.knockback.length()  , 0.0 , 1.0)
+	var control =  clampf( 1 - self.knockback.length()/ 150  , 0.0 , 1.0)
 	velocity = walk* control + knockback 
 	move_and_slide()
 	# move and then calculate the knockback
@@ -93,10 +93,12 @@ func move_with_knockback(delta) ->void:
 		var other = get_slide_collision(i).get_collider()
 		if other is Creature and other.weight < self.weight:
 			var push = (other.global_position - self.global_position).normalized() *  40 *(self.weight - other.weight)
-			other.knockback = (other.knockback + push).lenght_limit(120.0)
+			if other.knockback.length() < 120.0:
+				other.knockback = (other.knockback + push).limit_length(120.0)
 		if other is Player and other.player_stat["weight"] < self.weight:
 			var push = (other.global_position - self.global_position).normalized() * 40 *(self.weight - other.player_stat["weight"])
-			other.knockback = (other.knockback + push).limit_length(120.0)
+			if other.knockback.length() < 120.0:
+				other.knockback = (other.knockback + push).limit_length(120.0)
 	velocity = walk 
 	knockback = knockback.move_toward(Vector2.ZERO,COLLISION_DECAY * delta)
 		
@@ -120,7 +122,7 @@ func direction_4(target_pos: Vector2) -> Vector2:
 		return Vector2(0, sign(diff.y))
 
 func can_see(t) -> bool:
-	if t.in_bush > 0:
+	if t.invisible > 0:
 		return false
 	var space = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(self.global_position,t.global_position)

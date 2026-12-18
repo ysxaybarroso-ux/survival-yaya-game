@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c5yp5irrwa6um"]
+
+[ext_resource type="Script" uid="uid://bvxxo4si4cr1y" path="res://Scripts/dialogue/dialogue_choix_bar.gd" id="1_mejjp"]
+
+[node name="Dialogue_choice_bar" type="CanvasLayer" unique_id=1163297177]
+script = ExtResource("1_mejjp")
+
+[node name="choice_bar" type="Control" parent="." unique_id=1776104875]
+custom_minimum_size = Vector2(1920, 309)
+custom_maximum_size = Vector2(1920, 500)
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = -309.0
+offset_right = 1920.0
+grow_vertical = 0
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="choice_bar" unique_id=1816266267]
+custom_minimum_size = Vector2(1920, 200)
+custom_maximum_size = Vector2(1920, 502)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(0, 100)
+theme_override_constants/separation = 20
+alignment = 2

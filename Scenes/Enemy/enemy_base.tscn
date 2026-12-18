@@ -320,7 +320,7 @@ sensibility = Dictionary[String, bool]({
 "fire": true,
 "poison": true
 })
-weight = 0.5
+weight = 0.8
 
 [node name="wake_up_zone" type="Area2D" parent="." unique_id=1940555927]
 position = Vector2(0, -12)

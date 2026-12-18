@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ba0slidepu7qh"]
+
+[ext_resource type="Script" uid="uid://f2p7n0n8yuji" path="res://Particule/smoke_10.gd" id="1_1xa4u"]
+[ext_resource type="Texture2D" uid="uid://ciq33a8kedj6m" path="res://Assets/particules/smoke.png" id="1_6a1at"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ir14n"]
+radius = 20.41568
+
+[sub_resource type="Curve" id="Curve_ir14n"]
+_limits = [0.0, 5.0, 0.0, 10.0]
+_data = [Vector2(0, 0.37109375), 0.0, 0.0, 0, 0, Vector2(8.8, 5), 0.0, 0.0, 0, 0, Vector2(9.925, 5), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="smoke_10" type="Node2D" unique_id=1260785022 groups=["smoke"]]
+z_index = 1000
+script = ExtResource("1_1xa4u")
+
+[node name="smoke_raduis" type="Area2D" parent="." unique_id=1228575715]
+rotation = -1.5707964
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="smoke_raduis" unique_id=754284664]
+position = Vector2(5, 0)
+shape = SubResource("CircleShape2D_ir14n")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1046105332]
+rotation = -1.5707964
+scale = Vector2(4.9999995, 4.9999995)
+amount = 50
+texture = ExtResource("1_6a1at")
+lifetime = 10.0
+speed_scale = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(8, 10)
+direction = Vector2(0, 0)
+spread = 120.0
+gravity = Vector2(0, -0.2)
+initial_velocity_max = 2.0
+linear_accel_min = 0.8
+linear_accel_max = 1.2
+angle_min = 144.0
+angle_max = 294.9
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_ir14n")
+color = Color(0.9297146, 0.9297147, 0.9297146, 0.3529412)
+
+[connection signal="body_entered" from="smoke_raduis" to="." method="_on_smoke_raduis_body_entered"]
+[connection signal="body_exited" from="smoke_raduis" to="." method="_on_smoke_raduis_body_exited"]

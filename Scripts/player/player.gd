@@ -12,6 +12,7 @@ class_name Player
 @onready var hand_pivot: Node2D = $hand_pivot
 @onready var short_distance_area: Area2D = $equipement_area/short_distance
 @onready var hand_sprite: Sprite2D = $hand_pivot/Sprite2D
+@onready var dialogue_choice_bar: CanvasLayer = $Dialogue_choice_bar
 
 var player_stat ={
 "temperature":20,
@@ -29,6 +30,7 @@ var player_stat ={
 }
 var equipped_data : ItemData = null
 var nearby_collectible = []
+var nearby_pnj = []
 var is_freezing = false
 var weapon_name := ""
 var is_burning =  false
@@ -49,14 +51,15 @@ const TEMPERATURE_DECAY = 0.7
 var ENDURANCE_DECAY = 1.3
 var knockback := Vector2.ZERO
 var temperature_state: String = "mid"
-const SPEED = 250.0
+const SPEED = 200.0
 const DASH_SPEED = 450.0
+var talking_to = null
 var dash_consumption = 10.0
 const jauge_speed = 5.0
 const jauge_speed_endurance = 10.0
 var short_distance_body =[]
 var in_dash= false
-var in_bush = 0
+var invisible = 0
 var weapon_suffix = ""
 var state = "Idle"
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -112,8 +115,8 @@ func freeze_dammage(amount) -> void:
 	
 	
 func take_dammage(amount, type) -> void:
-	if invincible_timer > 0.0:
-		return
+	if invincible_timer > 0.0 or talking_to != null:
+		return 
 	invincible_timer = 1.0
 	start_action("Dammage")
 	player_stat["health"] -= amount
@@ -133,10 +136,10 @@ func update_hand(i: int)-> void:
 	if i >= 0 and i < InventoryManager.hotbar_grid.get_child_count():
 		slot = InventoryManager.hotbar_grid.get_child(i)
 	if slot is InventorySlot and slot.item:
-		hand_sprite.texture = slot.item.hand_icon
-		weapon_suffix = "" if slot.item.weapon_type == "none" else slot.item.weapon_type
-		equipped_data = slot.item.stack.data if slot.item.stack != null else null
-		weapon_name = equipped_data.anim_name if equipped_data != null else ""
+		hand_sprite.texture = slot.item.stack.data.hand_icon
+		weapon_suffix = "" if slot.item.stack.data.weapon_type == "none" else slot.item.stack.data.weapon_type
+		equipped_data = slot.item.stack.data 
+		weapon_name = equipped_data.anim_name
 	else:
 		hand_sprite.texture = null
 		weapon_suffix = ""
@@ -184,6 +187,11 @@ func _on_equipment_used(item_name:  String, effect: String, _effect_amount: int,
 					
 					
 func _physics_process(delta: float) -> void:
+	if talking_to != null:
+		velocity = Vector2.ZERO
+		self.state = "Idle"
+		animation_player()
+		return
 	if self.state in ["Draw","Dammage", "Attack1","Attack2", "Attack3", "Attack4", "Attack5"]:
 		velocity = Vector2.ZERO
 		animation_player()
@@ -280,7 +288,7 @@ func core_mouvement(delta):
 func move_with_knockback(delta) -> void:
 	var walk =velocity
 	knockback = knockback.limit_length(120.0)
-	var control =  clampf( 1 - self.knockback.length()  , 0.0 , 1.0)
+	var control =  clampf( 1 - self.knockback.length() /150.0 , 0.0 , 1.0)
 	velocity = walk* control + knockback 
 	move_and_slide()
 	for i in get_slide_collision_count():
@@ -311,9 +319,16 @@ func _process(delta: float) -> void:
 	player_stat["thirst_cible"] = clampf(player_stat["thirst_cible"] - THIRST_DECAY * delta,0.0,100.0)
 	player_stat["hunger_cible"] = clampf(player_stat["hunger_cible"] - HUNGER_DECAY * delta,0.0,100.0)
 	 
-	if Input.is_action_just_pressed("interact") and nearby_collectible and !InventoryManager.is_open and is_instance_valid(nearby_collectible[0]):
-		InventoryManager.inventory.add_item_from_data(nearby_collectible[0])
-	if Input.is_action_just_pressed("Attack") and !InventoryManager.is_open:
+	if Input.is_action_just_pressed("interact") and !InventoryManager.is_open:
+		if talking_to != null:
+			talking_to.advance()
+		elif nearby_pnj:
+			talking_to = nearby_pnj[0]
+			connect_dialogue(talking_to)
+			talking_to.start_dialogue()
+		elif nearby_collectible and is_instance_valid(nearby_collectible[0]):
+			InventoryManager.inventory.add_item_from_data(nearby_collectible[0])
+	if Input.is_action_just_pressed("Attack") and !InventoryManager.is_open and talking_to == null:
 		attack()
 		InventoryManager.use_equipped()
 	for i in range(6):
@@ -322,6 +337,17 @@ func _process(delta: float) -> void:
 			InventoryManager.equipped_changed.emit(i)
 
 
+func connect_dialogue(pnj)-> void:
+	if not pnj.need_choice.is_connected(dialogue_choice_bar.show_choices):
+		pnj.need_choice.connect(dialogue_choice_bar.show_choices)
+	if not dialogue_choice_bar.chosen.is_connected(pnj._on_chosen):
+		dialogue_choice_bar.chosen.connect(pnj._on_chosen)
+	if not pnj.dialogue_end.is_connected(_on_dialogue_ended):
+		pnj.dialogue_end.connect(_on_dialogue_ended)
+
+func _on_dialogue_ended()-> void:
+	talking_to = null
+	invincible_timer = 1.0
 
 func attack() -> void:
 	if self.equipped_data == null:
@@ -337,6 +363,7 @@ func attack() -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Items"):
 		nearby_collectible.append(area)
+
 
 func temperatureManager(delta):
 	if player_stat["temperature"] <= -5:
@@ -373,3 +400,16 @@ func _on_short_distance_body_exited(body: Node2D) -> void:
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if "Die_" in animated_sprite_2d.animation:
 		self.queue_free()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is PnjFixed:
+		nearby_pnj.append(body)
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body is PnjFixed:
+		nearby_pnj.erase(body)
+		if body == talking_to and self.global_position.distance_to(body.global_position) > 10:
+			body.end_dialogue()
+			
+			

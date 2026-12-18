@@ -1,4 +1,4 @@
-extends Item
+extends Control
 class_name InventoryItem
 
 
@@ -9,43 +9,32 @@ var stack: ItemStack = null
 
 var fill_style :StyleBoxFlat
 
-func set_data(_name: String, _icon: Texture2D, _is_stackable: bool, _amount: int, _effect : String , _effect_amount: int , _type: String, _hand_icon: Texture, _weapon_type:String, _max_use : int):
-	self.item_name = _name
-	self.name = _name
-	self.icon = _icon
-	self.is_stackable = _is_stackable
-	self.amount = _amount
-	self.effect = _effect
-	self.effect_amount = _effect_amount
-	self.type = _type
-	self.hand_icon =_hand_icon
-	self.weapon_type = _weapon_type
-	self.max_use = _max_use
-
+func setup(_stack : ItemStack) -> void:
+	stack = _stack
+	refresh()
 func _ready() -> void:
-	super()
 	self.fill_style = StyleBoxFlat.new()
 	self.texture_use.add_theme_stylebox_override("fill", fill_style)
 	refresh()
 
-func _on_amount_changed() -> void:
-	refresh()
 
 func refresh() -> void:
+	if self.stack == null:
+		return
 	if not is_node_ready():
 		return
-	self.texture_use.max_value = max_use
-	self.texture_use.value = amount
+	self.texture_use.max_value = self.stack.data.max_use
+	self.texture_use.value = self.stack.uses_left
 	
-	self.sprite.texture = self.icon
+	self.sprite.texture = self.stack.data.icon
 	self.set_sprite_size_to(sprite, Vector2(42, 42))
 	
-	self.label.text = str(self.amount) 
-	self.label.visible = self.is_stackable > 0
+	self.label.text = str(self.stack.amount) 
+	self.label.visible = stack.data.stack_size > 1
 	
-	var ratio = float(amount) / max_use if max_use >0 else 0.0
+	var ratio = float(self.stack.uses_left) / self.stack.data.max_use if self.stack.data.max_use >0 else 0.0
 	fill_style.bg_color = Color.RED.lerp(Color.GREEN, ratio)
-	texture_use.visible = type == "Equipment" and max_use > 0
+	texture_use.visible = self.stack.data.type == "Equipment" and self.stack.data.max_use > 0
 
 
 func set_sprite_size_to(target: Sprite2D, size: Vector2):

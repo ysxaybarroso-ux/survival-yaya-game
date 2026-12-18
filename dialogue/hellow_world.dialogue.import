@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cc22dmve0800u"
+path="res://.godot/imported/hellow_world.dialogue-027ee0f87ce04d41f3bbbed07be35c47.tres"
+
+[deps]
+
+source_file="res://dialogue/hellow_world.dialogue"
+dest_files=["res://.godot/imported/hellow_world.dialogue-027ee0f87ce04d41f3bbbed07be35c47.tres"]
+
+[params]
+
+defaults=true

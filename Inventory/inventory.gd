@@ -26,18 +26,21 @@ func _ready() -> void:
 	visible = false
 
 func add_item_from_data(item: Item) -> bool:
-	var path = str(item.get_path())
+	var id =  SaveManager.id_of(item)
+	print("id", item.data.id)
 	var stack = item.to_stack()
-	var ok = add_item(item)
+	print(stack)
+	if stack == null:
+		push_warning(" can not found the stack " + id )
+		return false
+	var ok = InventoryManager.give_data(stack.data, stack.amount, stack.uses_left)
 	if ok :
-		SaveManager.picked_items.append(path) 
-		if stack != null:
-			for slot in slots:
-				if slot.item and slot.item.item_name == stack.data.display_name and slot.stack == null:
-					slot.item.stack = stack
-					print("slot rempli")
-					break
-	return ok
+		print(ok)
+		SaveManager.picked_items.append(id) 
+		item.queue_free()
+	return ok 
+
+
 func _on_slot_input(which: InventorySlot, actions: InventorySlot.InventorySlotAction):
 	if not InventoryManager.selected_item:
 		if actions == InventorySlot.InventorySlotAction.SELECT:
@@ -57,7 +60,7 @@ func _on_slot_hovered(which: InventorySlot , is_hovering : bool):
 	elif hovered_slot == which:
 		hovered_slot = null
 	if which.item:
-		tooltip.set_text(which.item.item_name)
+		tooltip.set_text(which.item.stack.data.display_name)
 		tooltip.visible = is_hovering
 	elif which.hint_item:
 		tooltip.set_text(which.hint_item.item_name)
@@ -84,40 +87,6 @@ func _process(_delta: float) -> void:
 		InventoryManager.selected_item.global_position = get_global_mouse_position()
 
 
-func add_item(item: Item) -> bool:
-	var _item: InventoryItem = inventory_item_scene.instantiate()
-	_item.set_data(item.item_name, item.icon, item.is_stackable, item.amount, item.effect , item.effect_amount, item.type, item.hand_icon, item.weapon_type, item.max_use)
-	if item.is_stackable > 0:
-		for slot in slots:
-			if slot.item and slot.item.item_name == _item.item_name and slot.item.amount < item.is_stackable :
-				slot.item.amount += _item.amount
-				slot.update_slot()
-				_item.free()
-				item.queue_free()
-				return true
-	for slot in slots:
-		if slot.item == null and slot.is_respecting_hint(_item):
-			slot.item = _item
-			slot.update_slot()
-			item.queue_free()
-			return true
-	_item.free()
-	return false
-
-func retrieve_item(_item_name : String , amount: int) -> Item:
-	for slot in slots:
-		if slot.item and slot.item.item_name == _item_name:
-			var copy_item = Item.new()
-			copy_item.item_name = slot.item.item_name
-			copy_item.name = copy_item.item_name
-			copy_item.icon = slot.item.icon
-			copy_item.is_stackable = slot.item.is_stackable
-			if slot.item.amount > 1:
-				slot.item.amount -= amount 
-			else: 
-				slot.remove_item()
-			return copy_item
-	return null
 
 func remove_all(_name: String) -> void:
 	for slot in slots:

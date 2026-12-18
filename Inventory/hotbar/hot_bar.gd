@@ -36,40 +36,10 @@ func _on_slot_input(which: InventorySlot, actions: InventorySlot.InventorySlotAc
 		InventoryManager.selected_item = which.deselect_item(InventoryManager.selected_item)
 		if not InventoryManager.selected_item:
 			InventoryManager.selected_origin = null
-func add_item(item: Item) -> bool:
-	var _item: InventoryItem = inventory_item_scene.instantiate()
-	_item.set_data(item.item_name, item.icon, item.is_stackable, item.amount, item.effect , item.effect_amount, item.type, item.hand_icon ,item.weapon_type, item.max_use )
-	if item.is_stackable > 0:
-		for slot in slots:
-			if slot.item and slot.item.item_name == _item.item_name and slot.item.amount < item.is_stackable :
-				slot.item.amount += _item.amount
-				slot.update_slot()
-				_item.free()
-				item.queue_free()
-				return true
-	for slot in slots:
-		if slot.item == null and slot.is_respecting_hint(_item):
-			slot.item = _item
-			slot.update_slot()
-			item.queue_free()
-			return true
-	_item.free()
-	return false
-		
-func retrieve_item(_item_name : String , amount: int) -> Item:
-	for slot in slots:
-		if slot.item and slot.item.item_name == _item_name:
-			var copy_item = Item.new()
-			copy_item.item_name = slot.item.item_name
-			copy_item.name = copy_item.item_name
-			copy_item.icon = slot.item.icon
-			copy_item.is_stackable = slot.item.is_stackable
-			if slot.item.amount > 1:
-				slot.item.amount -= amount 
-			else: 
-				slot.remove_item()
-			return copy_item
-	return null
+
+
+
+
 
 func remove_all(_name: String) -> void:
 	for slot in slots:

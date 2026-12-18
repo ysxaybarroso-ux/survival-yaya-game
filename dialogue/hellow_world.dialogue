@@ -1,0 +1,23 @@
+using GameState
+~ start
+Nathan:  do you want to subscribe?
+- no uhh i don't want to
+	Nathan: you should do it 
+	- no i don't want to 
+		Nathan: i know where you live
+		=> END
+	- okay i will 
+		$> write_flag("subscribed" , true)
+		Nathan: allright
+		=> END 
+-  yep i do [if get_flag_status("subscribed", false) /]  
+	$> Reward.reward("yayabskt","apple" , 30)
+	if Reward.last_reward == Reward.RewardResult.GOOD
+		Nathan: here is my man
+	elif Reward.last_reward == Reward.RewardResult.FULL
+		Nathan: i would like to give you something
+		Nathan: but your bag seems to be full
+	elif Reward.last_reward == Reward.RewardResult.ALREADY
+		Nathan: oh yeah i remember you already told me
+	=> END
+=> END

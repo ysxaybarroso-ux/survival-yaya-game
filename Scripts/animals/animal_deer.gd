@@ -186,7 +186,7 @@ func _on_interac_area_area_shape_entered(_area_rid: RID, area: Area2D, _area_sha
 
 
 func _on_interac_area_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
-	if area.is_in_group("food_bush"):
+	if area != null and area.is_in_group("food_bush"):
 		near_food.erase(area)
 
 
