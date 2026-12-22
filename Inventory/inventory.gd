@@ -27,15 +27,13 @@ func _ready() -> void:
 
 func add_item_from_data(item: Item) -> bool:
 	var id =  SaveManager.id_of(item)
-	print("id", item.data.id)
+
 	var stack = item.to_stack()
-	print(stack)
 	if stack == null:
 		push_warning(" can not found the stack " + id )
 		return false
 	var ok = InventoryManager.give_data(stack.data, stack.amount, stack.uses_left)
 	if ok :
-		print(ok)
 		SaveManager.picked_items.append(id) 
 		item.queue_free()
 	return ok 

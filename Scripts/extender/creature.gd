@@ -75,10 +75,6 @@ func take_dammage(amount: float , punch_effect : int,dir: Vector2, dammager = nu
 		self.health -=amount
 		#calculate the effect of the knokback
 		knockback = dir * punch_effect * 100
-		if self.health <= 0:
-			SaveManager.dead_nodes.append(SaveManager.id_of(self))
-			self.queue_free()
-			return
 		_on_dammaged(dammager)
 	else:
 		pass

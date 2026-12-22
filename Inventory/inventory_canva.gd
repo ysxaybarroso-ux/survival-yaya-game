@@ -6,7 +6,7 @@ var is_open := false
 @warning_ignore("unused_signal")
 signal item_used(effect: String, amount: int) 
 @warning_ignore("unused_signal")
-signal equipment_used(item_name : String , effect: String , amount: int, punch_force : int )
+signal equipment_used(data : ItemData)
 var equipped_slot: int = -1
 var selected_item = null 
 var selected_origin: InventorySlot = null
@@ -115,18 +115,14 @@ func give_item(id :String , amount : int) -> bool:
  # screach a place to put the amount or the max it can on it and when found return how much it succed to put in a slot
 func put_in_slot( amount : int , data: ItemData, uses_left := -1)-> int:
 	for slot in get_all_slots():
-		print("first loop")
 		if slot.item   and slot.item.stack.data.display_name == data.display_name:
-			print("stack on a slot")
 			var slot_amount = min(amount, data.stack_size -slot.item.stack.amount )
 			if slot_amount >0:
 				slot.item.stack.amount += slot_amount
 				slot.update_slot()
 				return slot_amount
 	for slot in get_all_slots():
-		print("second loop")
 		if slot.is_empty() and ( !slot.hint_item or slot.hint_item.stack.data.id == data.id):
-			print("new stack")
 			var slot_amount = min(amount , data.stack_size)
 			var item : InventoryItem = inventory.inventory_item_scene.instantiate()
 			var stack = ItemStack.new(data, slot_amount )
@@ -141,13 +137,11 @@ func put_in_slot( amount : int , data: ItemData, uses_left := -1)-> int:
 
 func give_data(data: ItemData, amount: int, uses_left := -1) -> bool:
 	if amount <= 0:
-		print("no amount ")
 		return false
 	if free_space(data.id) < amount:
 		print("not enough space")
 		return false
 	while amount > 0:
-		print("research of a slot ")
 		var loop_result = put_in_slot(amount , data, uses_left)
 		amount -= loop_result
 		if loop_result == 0:

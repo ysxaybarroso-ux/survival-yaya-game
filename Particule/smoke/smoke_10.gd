@@ -1,14 +1,13 @@
 extends Node2D
-
+@export var color : Color
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	cpu_particles_2d.color = color
+	
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 
 func _on_smoke_raduis_body_entered(body: Node2D) -> void:

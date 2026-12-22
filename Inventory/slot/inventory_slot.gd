@@ -134,20 +134,20 @@ func use_item() -> void:
 	if is_empty():
 		return
 	if item.stack.data.type == "Consumable":
-		InventoryManager.item_used.emit(item.stack.data.effect, item.stack.data.effect_amount)
+		InventoryManager.item_used.emit(item.stack.data)
 		item.stack.amount -= 1
 		if item.stack.amount <= 0:
 			remove_item()
 	elif item.stack.data.type == "Equipment":
 		var useable = item.stack.uses_left >  0#to be sure the usability the object is not broken
 		if useable:
-			InventoryManager.equipment_used.emit(item.stack.data.display_name ,item.stack.data.effect, item.stack.data.effect_amount, item.stack.data.punch_force )
+			InventoryManager.equipment_used.emit( item.stack.data )
 			item.stack.uses_left -=1
 			item.refresh()
 			if item.stack.uses_left <= 0:
 				item.fade()
 		elif item.stack.data.max_use ==0:
-			InventoryManager.equipment_used.emit(item.stack.data.display_name ,item.stack.data.effect, item.stack.data.effect_amount, item.stack.data.punch_force )
+			InventoryManager.equipment_used.emit(item.stack.data )
 				
 
 # Is slot empty (has no item)

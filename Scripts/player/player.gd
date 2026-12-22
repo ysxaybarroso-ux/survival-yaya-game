@@ -95,6 +95,18 @@ func get_dir_name() -> String:
 	if player_stat["vertical_direction"] != null:
 		return player_stat["vertical_direction"]
 	return player_stat["horizontal_direction"]
+func get_dir_vector() -> Vector2:
+	var vector = Vector2.ZERO
+	if player_stat["vertical_direction"] != null:
+		if player_stat["vertical_direction"] == "up":
+			vector = Vector2(0,-1)
+		else:
+			vector = Vector2(0,1)
+	elif player_stat["horizontal_direction"] == "right":
+		vector = Vector2(1,0)
+	else: 
+		vector = Vector2(-1,0)
+	return vector
 	
 func get_player_suffix()-> String:
 	if self.state == "Draw" or "Attack" in self.state:
@@ -162,30 +174,38 @@ func load_save_data(d: Dictionary) -> void:
 	health_bar.value = player_stat["health"]
 	
 
-func _on_item_used(effect: String, amount: int) -> void:
-	if effect == "Thirst":
-		player_stat["thirst_cible"] = clampf(player_stat["thirst_cible"] + amount,0.00, 100.0)
-	if effect == "Hunger": 
-		player_stat["hunger_cible"] = clampf(player_stat["hunger_cible"] + amount,0.00, 100.0)
+func _on_item_used(data: ItemData) -> void:
+	if data.effect == "Thirst":
+		player_stat["thirst_cible"] = clampf(player_stat["thirst_cible"] + data.effect_amount,0.00, 100.0)
+	if data.effect == "Hunger": 
+		player_stat["hunger_cible"] = clampf(player_stat["hunger_cible"] +data.effect_amount,0.00, 100.0)
+	if data.effect == "smoke":
+		if "smoke bomb" in data.display_name:
+			var DYNAMITE_SCENE = preload("uid://sk5ql18mcmlv")
+			var dynamite_2dnode = DYNAMITE_SCENE.instantiate()
+			dynamite_2dnode.color_name = data.color_name
+			dynamite_2dnode.smoke_color = data.smoke_color
+			get_parent().add_child(dynamite_2dnode)
+			dynamite_2dnode.global_position = self.global_position 
+			dynamite_2dnode.ground_velocity = get_dir_vector() * data.punch_force
+			dynamite_2dnode.z_speed = data.punch_force
 
-
-func _on_equipment_used(item_name:  String, effect: String, _effect_amount: int, _punch_effect: int):
-	if  effect == "Stun":
-		if item_name == "Taser":
+func _on_equipment_used(data : ItemData):
+	if  data.effect == "Stun":
+		if data.display_name == "Taser":
 			for body in short_distance_body:
 				if body.sensibility["electricity"]:
-					body.be_stun(_effect_amount)
+					body.be_stun(data.effect_amount)
 				else:
 					continue
-	if effect == "sword":
-		if item_name =="Katana":
+	if data.effect == "sword":
+		if data.display_name =="Katana":
 			for body in short_distance_body:
 				if body.sensibility["blunt"]:
 					var knock_dir = short_distance_area.position.normalized()
-					body.take_dammage(_effect_amount, _punch_effect, knock_dir, self)
+					body.take_dammage(data.effect_amount, data.punch_force, knock_dir, self)
 					continue
-					
-					
+
 func _physics_process(delta: float) -> void:
 	if talking_to != null:
 		velocity = Vector2.ZERO
@@ -227,26 +247,12 @@ func core_mouvement(delta):
 	
 	if Input.is_action_just_pressed("Dash") and not self.in_dash and player_stat["endurance"]  >= dash_consumption:
 		self.state = "Dash"
-		var dir = Vector2.ZERO
-		if direction_x and not direction_y:
-			dir = Vector2(direction_x , 0)
-		elif direction_y and not direction_x:
-			dir = Vector2(0, direction_y )
-		elif not direction_x and not direction_y: #immobile
-			if player_stat["vertical_direction"] == "up":
-				dir = Vector2(0, -1)
-			elif player_stat["vertical_direction"] == "down":
-				dir = Vector2(0,1)
-			elif player_stat["horizontal_direction"] == "right":
-				dir = Vector2(1,0)
-			else:
-				dir = Vector2(-1,0)
-		if dir != Vector2.ZERO:
-			player_stat["endurance_cible"] -= dash_consumption
-			self.in_dash = true
-			dash_time = DASH_DURATION
-			dash_velocity = dir * DASH_SPEED
-			
+		var dir = get_dir_vector()
+		player_stat["endurance_cible"] -= dash_consumption
+		self.in_dash = true
+		dash_time = DASH_DURATION
+		dash_velocity = dir * DASH_SPEED
+		
 	if self.in_dash: #dash cmpt
 		velocity = dash_velocity
 		dash_time -= delta

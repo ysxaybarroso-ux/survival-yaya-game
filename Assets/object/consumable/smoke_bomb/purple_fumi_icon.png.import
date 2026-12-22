@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y7r63wmlhxn2"
-path="res://.godot/imported/pink_fumi_icon.png-e5c71cfb8e88ef45b8232873fc937ef4.ctex"
+uid="uid://c1f6sc7xcgesx"
+path="res://.godot/imported/purple_fumi_icon.png-dfa2e7449cd8f3cb84948c86b7be2431.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/object/consumable/pink_fumi_icon.png"
-dest_files=["res://.godot/imported/pink_fumi_icon.png-e5c71cfb8e88ef45b8232873fc937ef4.ctex"]
+source_file="res://Assets/object/consumable/smoke_bomb/purple_fumi_icon.png"
+dest_files=["res://.godot/imported/purple_fumi_icon.png-dfa2e7449cd8f3cb84948c86b7be2431.ctex"]
 
 [params]
 

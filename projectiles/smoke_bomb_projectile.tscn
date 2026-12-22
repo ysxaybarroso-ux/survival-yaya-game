@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://sk5ql18mcmlv"]
+
+[ext_resource type="Script" uid="uid://bn7i7wgbkoxk" path="res://projectiles/smoke_bomb_projectile.gd" id="1_m0x1t"]
+[ext_resource type="Texture2D" uid="uid://ctfn23aitpr7r" path="res://Assets/object/consumable/smoke_bomb/dark_green_fumi_icon.png" id="2_m0x1t"]
+[ext_resource type="Texture2D" uid="uid://ciq33a8kedj6m" path="res://Assets/particules/smoke.png" id="3_0uv76"]
+[ext_resource type="Texture2D" uid="uid://gy0g8blrmxmw" path="res://Assets/object/consumable/smoke_bomb/smoke_bomb_shadow.png" id="3_gjd2a"]
+
+[node name="smoke_bomb_projectile" type="Node2D" unique_id=1632741950]
+script = ExtResource("1_m0x1t")
+
+[node name="projectile" type="Sprite2D" parent="." unique_id=1112101089]
+position = Vector2(-4.7683716e-07, -2.3841858e-07)
+scale = Vector2(0.56250006, 0.4375)
+texture = ExtResource("2_m0x1t")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="projectile" unique_id=907731073]
+position = Vector2(8.4771034e-07, -6.857142)
+scale = Vector2(0.5, 0.643)
+amount = 39
+texture = ExtResource("3_0uv76")
+lifetime = 1.11
+emission_shape = 2
+emission_sphere_radius = 1.5
+gravity = Vector2(-7, -10)
+radial_accel_min = 3.0
+radial_accel_max = 6.3
+damping_min = 5.0
+damping_max = 5.0
+scale_amount_min = 0.05
+scale_amount_max = 0.05
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=1352585529]
+position = Vector2(3.5762787e-07, 3.5762787e-07)
+scale = Vector2(0.5625, 0.43750003)
+texture = ExtResource("3_gjd2a")

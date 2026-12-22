@@ -6,7 +6,6 @@ class_name Item
 
 
 
-
 @export var amount :int = 0:
 	set(value):
 		amount = value
@@ -19,6 +18,7 @@ func _ready() -> void:
 	if data != null:
 		is_stackable = data.stack_size if data.stack_size > 1 else 0
 		amount = 1 if data.max_use == 0 else data.max_use  
+		
 	
 func to_stack() -> ItemStack:
 	if data == null:

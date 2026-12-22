@@ -196,7 +196,12 @@ func _on_wake_up_zone_body_entered(body: Node2D) -> void:
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if state == "Wake_up":
+	if state == "Dammage":
+		if self.health <= 0:
+			SaveManager.dead_nodes.append(SaveManager.id_of(self))
+			self.queue_free()
+			return
+	elif state == "Wake_up":
 		state = "Idle"
 	elif state == "Go_sleep":
 		state = "Sleep"

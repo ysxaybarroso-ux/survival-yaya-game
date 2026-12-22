@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c5wr1qa62rv0e"]
+
+[ext_resource type="Texture2D" uid="uid://cncqjvbdsej1c" path="res://Assets/object/consumable/smoke_bomb/blue_fumi_icon.png" id="1_nq6em"]
+[ext_resource type="Script" uid="uid://bue4y8mvon5lf" path="res://Inventory/Item/item_data.gd" id="1_qpwo8"]
+
+[resource]
+script = ExtResource("1_qpwo8")
+id = "Light blue smoke bomb"
+display_name = "Light blue smoke bomb"
+icon = ExtResource("1_nq6em")
+hand_icon = ExtResource("1_nq6em")
+punch_force = 200
+smoke_color = Color(0, 0.62352943, 0.84313726, 0.2901961)
+color_name = "light_blue"
+stack_size = 6
+effect = "smoke"
+effect_amount = 10
+metadata/_custom_type_script = "uid://bue4y8mvon5lf"

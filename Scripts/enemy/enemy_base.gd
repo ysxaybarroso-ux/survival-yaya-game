@@ -143,6 +143,10 @@ func _on_enemy_base_animation_finished() -> void:
 		state = "Idle"
 		animation_controler()
 	if sprite.animation == "Dammage":
+		if self.health <= 0:
+			SaveManager.dead_nodes.append(SaveManager.id_of(self))
+			self.queue_free()
+			return
 		state = "Wake up"
 		animation_controler()
 	if sprite.animation == "Idle":
