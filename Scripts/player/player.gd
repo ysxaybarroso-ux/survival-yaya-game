@@ -26,7 +26,7 @@ var player_stat ={
 "hunger_cible": 100.0,
 "horizontal_direction":"right",
 "vertical_direction":"up",
-"weight": 0.5,
+"weight": 0.8,
 }
 var equipped_data : ItemData = null
 var nearby_collectible = []
@@ -35,6 +35,7 @@ var is_freezing = false
 var weapon_name := ""
 var is_burning =  false
 var DASH_DURATION = 0.5
+var official_weight := 0.8
 var invincible_timer = 0.0
 var dash_time = 0.0
 var attack_time = 0.0
@@ -47,6 +48,7 @@ const HUNGER_DECAY =  0.033
 const THIRST_DECAY = 0.05
 const knockback_DECAY = 600.0
 const collision_DECAY := 600.0
+const dash_weight_modificator := 2
 const TEMPERATURE_DECAY = 0.7
 var ENDURANCE_DECAY = 1.3
 var knockback := Vector2.ZERO
@@ -252,13 +254,15 @@ func core_mouvement(delta):
 		self.in_dash = true
 		dash_time = DASH_DURATION
 		dash_velocity = dir * DASH_SPEED
-		
+				
 	if self.in_dash: #dash cmpt
 		velocity = dash_velocity
 		dash_time -= delta
+		player_stat["weight"] = dash_weight_modificator
 		if dash_time <= 0:
 			self.in_dash = false
 			self.state  ="Idle"
+			player_stat["weight"] = official_weight
 	else: # no dash so mouvement
 		self.state  = "Run"
 		if direction_x and !direction_y:

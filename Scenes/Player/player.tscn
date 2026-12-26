@@ -788,7 +788,7 @@ animations = [{
 radius = 18.027756
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6g32"]
-size = Vector2(17, 31)
+size = Vector2(13, 28)
 
 [sub_resource type="Animation" id="Animation_ukyrk"]
 resource_name = "Dash_down"
@@ -2605,7 +2605,7 @@ offset_right = 512.0
 offset_bottom = 1114.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827225513]
-position = Vector2(0.5, -2.5)
+position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_i6g32")
 
 [node name="Endurance_bar" parent="." unique_id=140632303 instance=ExtResource("6_x3wgy")]

@@ -133,7 +133,7 @@ func split_item() -> InventoryItem:
 func use_item() -> void:
 	if is_empty():
 		return
-	if item.stack.data.type == "Consumable":
+	if item.stack.data.type in ["Food", "Aids","material", "Throwable"]:
 		InventoryManager.item_used.emit(item.stack.data)
 		item.stack.amount -= 1
 		if item.stack.amount <= 0:

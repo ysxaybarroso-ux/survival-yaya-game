@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cs72ml4l7g417" path="res://Scripts/enemy/enemy_base.gd" id="2_cs1oe"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ir14n"]
-radius = 111.0045
+radius = 207.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cs1oe"]
 atlas = ExtResource("1_r040p")
@@ -187,7 +187,7 @@ size = Vector2(12, 9)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kq6tp"]
 radius = 48.0
-height = 114.0
+height = 220.0
 
 [sub_resource type="Animation" id="Animation_cs1oe"]
 resource_name = "down"
@@ -353,7 +353,7 @@ position = Vector2(0, -12)
 rotation = 3.1415927
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="eyes_area" unique_id=736726256]
-position = Vector2(4.0214477e-06, 46)
+position = Vector2(8.761883e-06, 101)
 shape = SubResource("CapsuleShape2D_kq6tp")
 
 [node name="enemy_area_anim" type="AnimationPlayer" parent="." unique_id=3761156]

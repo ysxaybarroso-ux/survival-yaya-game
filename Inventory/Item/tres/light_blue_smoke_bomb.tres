@@ -13,6 +13,7 @@ punch_force = 200
 smoke_color = Color(0, 0.62352943, 0.84313726, 0.2901961)
 color_name = "light_blue"
 stack_size = 6
+type = "Throwable"
 effect = "smoke"
 effect_amount = 10
 metadata/_custom_type_script = "uid://bue4y8mvon5lf"

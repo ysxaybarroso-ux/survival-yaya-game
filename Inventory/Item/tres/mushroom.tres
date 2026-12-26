@@ -10,6 +10,7 @@ display_name = "Mushroom"
 icon = ExtResource("1_umxlx")
 hand_icon = ExtResource("1_umxlx")
 stack_size = 12
+type = "Materials"
 effect = "Hunger"
 effect_amount = 5
 metadata/_custom_type_script = "uid://bue4y8mvon5lf"

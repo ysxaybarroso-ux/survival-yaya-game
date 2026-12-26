@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://htvn5l722yb5"]
+
+[ext_resource type="FontFile" uid="uid://b22nehatm3xfn" path="res://Assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="1_lf4lb"]
+[ext_resource type="Script" uid="uid://cjsf81t83pywm" path="res://CraftSytem/box_ui/script/craft_categories_box.gd" id="1_nvope"]
+
+[sub_resource type="Theme" id="Theme_hnoby"]
+default_font = ExtResource("1_lf4lb")
+default_font_size = 8
+
+[node name="CraftCategoriesBox" type="Control" unique_id=100638885]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nvope")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=858916612]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 31.0
+theme = SubResource("Theme_hnoby")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=45881808]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 31.0
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

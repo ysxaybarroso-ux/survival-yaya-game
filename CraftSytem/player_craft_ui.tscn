@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://clcrct713dp33"]
+
+[ext_resource type="Script" uid="uid://yojsf6e74f5f" path="res://CraftSytem/player_craft_ui.gd" id="1_3y52a"]
+[ext_resource type="PackedScene" uid="uid://bo21sbfy7d2rj" path="res://Inventory/inventory.tscn" id="1_loork"]
+[ext_resource type="PackedScene" uid="uid://buubkjk5fbfx5" path="res://Inventory/slot/inventory_slot.tscn" id="3_6yyxt"]
+
+[node name="PlayerCraftUI" type="Control" unique_id=1186473915]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3y52a")
+
+[node name="PlayerInvetory" parent="." unique_id=1782239947 instance=ExtResource("1_loork")]
+offset = Vector2(48, 27)
+scale = Vector2(0.45, 0.95)
+transform = Transform2D(0.45, 0, 0, 0.95, 48, 27)
+
+[node name="GridContainer" parent="PlayerInvetory/Inventory/CenterContainer" parent_id_path=PackedInt32Array(1782239947, 1852130270) index="0" unique_id=1131414498]
+columns = 4
+
+[node name="InventorySlot6" parent="PlayerInvetory/Inventory/CenterContainer/GridContainer" index="0" unique_id=1236480522 instance=ExtResource("3_6yyxt")]
+layout_mode = 2
+
+[node name="CraftUi" type="CanvasLayer" parent="." unique_id=1142439263]
+offset = Vector2(1008, 27)
+scale = Vector2(0.45, 0.95)
+transform = Transform2D(0.45, 0, 0, 0.95, 1008, 27)
+
+[node name="Panel" type="Panel" parent="CraftUi" unique_id=515984355]
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="CenterContainer" type="CenterContainer" parent="CraftUi" unique_id=1898594132]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 0.00012207031
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CraftContainer" type="VBoxContainer" parent="CraftUi/CenterContainer" unique_id=898126075]
+layout_mode = 2
+
+[node name="UpperLevel" type="HBoxContainer" parent="CraftUi/CenterContainer/CraftContainer" unique_id=1707895092]
+layout_mode = 2
+
+[node name="IngredientContainer" type="VBoxContainer" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel" unique_id=684120683]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel" unique_id=1957200324]
+layout_mode = 2
+
+[node name="ResultContainer" type="HBoxContainer" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button" unique_id=1079066126]
+layout_mode = 0
+offset_left = -9.0
+offset_right = -4.0
+offset_bottom = 50.0
+
+[node name="ResultIcon" type="TextureRect" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button/ResultContainer" unique_id=1220424802]
+layout_mode = 2
+
+[node name="ResultDescription" type="VBoxContainer" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button/ResultContainer" unique_id=1831998965]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button/ResultContainer/ResultDescription" unique_id=1297165355]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button/ResultContainer/ResultDescription" unique_id=917042995]
+layout_mode = 2
+
+[node name="CraftRecipeContainer" type="VBoxContainer" parent="CraftUi/CenterContainer/CraftContainer" unique_id=1224416870]
+layout_mode = 2
+
+[node name="RecipesCategoriesContainer" type="HBoxContainer" parent="CraftUi/CenterContainer/CraftContainer/CraftRecipeContainer" unique_id=544351290]
+layout_mode = 2
+
+[node name="RecipiesListContainer" type="VBoxContainer" parent="CraftUi/CenterContainer/CraftContainer/CraftRecipeContainer" unique_id=864885923]
+layout_mode = 2
+
+[connection signal="pressed" from="CraftUi/CenterContainer/CraftContainer/UpperLevel/Button" to="." method="_on_button_pressed"]
+
+[editable path="PlayerInvetory"]

@@ -95,6 +95,7 @@ func move_with_knockback(delta) ->void:
 			var push = (other.global_position - self.global_position).normalized() * 40 *(self.weight - other.player_stat["weight"])
 			if other.knockback.length() < 120.0:
 				other.knockback = (other.knockback + push).limit_length(120.0)
+			
 	velocity = walk 
 	knockback = knockback.move_toward(Vector2.ZERO,COLLISION_DECAY * delta)
 		

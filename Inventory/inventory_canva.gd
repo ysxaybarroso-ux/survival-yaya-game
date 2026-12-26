@@ -13,9 +13,24 @@ var selected_origin: InventorySlot = null
 @warning_ignore("unused_signal")
 signal equipped_changed(slot: int)
 
-# TODO : retrait d'objets (jeter, vendre, fabriquer)
 func _ready() -> void:
 	inventory.visible = false
+
+# give an id and amount and it will remove the exat amount given of the item coresponding to the id and return if allright else false
+func take_item(id : String , amount: int) -> bool:
+	var remaning = amount
+	for slot in get_all_slots():
+		if slot.item and slot.item.stack.data.id == id:
+			var retire = min(remaning , slot.item.stack.amount)
+			slot.item.stack.amount -= retire
+			if slot.item.stack.amount <= 0:
+				slot.remove_item()
+			else:
+				slot.update_slot()
+			remaning -= retire
+			if remaning == 0:
+				break
+	return remaning == 0 
 
 
 func remove_all(item_name: String) -> void:
@@ -159,3 +174,10 @@ func get_all_slots() -> Array[InventorySlot]:
 		if slot is InventorySlot:
 			slots.append(slot)
 	return slots
+
+func count_item(id) -> int:
+	var amount :=0
+	for slot in  get_all_slots():
+		if slot.item and slot.item.stack.data.id == id:
+			amount += slot.item.stack.amount
+	return amount

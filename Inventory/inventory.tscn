@@ -12,8 +12,8 @@ script = ExtResource("1_2aw4r")
 [node name="Inventory" type="Control" parent="." unique_id=800423726 node_paths=PackedStringArray("inventory_grid", "tooltip")]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 536.0
+offset_right = 1920.0
+offset_bottom = 851.0
 script = ExtResource("1_uov6c")
 inventory_grid = NodePath("CenterContainer/GridContainer")
 inventory_slot_scene = ExtResource("2_xqyry")
